@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gamer Student Application Form</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="main-header">
+    <h1>Gamer Student Application Form</h1>
+    <p class="subtitle">For students who are serious about gaming & studies 🎮📚</p>
+
+    <!-- Dark mode toggle (if using last script.js) -->
+    <button type="button" id="themeToggle" class="theme-toggle">
+      🌙 Dark Mode
+    </button>
+  </header>
+
+  <main class="content">
+    <section class="card">
+      <h2>Personal Details</h2>
+
+      <!-- Error / success message from JS -->
+      <div id="msg-box"></div>
+
+      <form id="regForm" action="process.php" method="post" novalidate>
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="fullname">Full Name <span class="required">*</span></label>
+          <input type="text" id="fullname" name="fullname" required />
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email <span class="required">*</span></label>
+          <input type="email" id="email" name="email" required />
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label for="phone">Mobile Number <span class="required">*</span></label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            pattern="[0-9]{10}"
+            placeholder="10-digit number"
+            required
+          />
+        </div>
+
+        <!-- Gender -->
+        <div class="form-group">
+          <label>Gender <span class="required">*</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="gender" value="Male" /> Male</label>
+            <label><input type="radio" name="gender" value="Female" /> Female</label>
+            <label><input type="radio" name="gender" value="Other" /> Other</label>
+          </div>
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="form-group">
+          <label for="dob">Date of Birth <span class="required">*</span></label>
+          <input type="date" id="dob" name="dob" required />
+        </div>
+
+        <!-- College / Course (since they are students) -->
+        <div class="form-group">
+          <label for="course">Current Course / Program <span class="required">*</span></label>
+          <select id="course" name="course" required>
+            <option value="">-- Select Course --</option>
+            <option value="B.Tech CSE">B.Tech CSE</option>
+            <option value="BCA">BCA</option>
+            <option value="B.Sc Computer Science">B.Sc Computer Science</option>
+            <option value="Diploma in CS/IT">Diploma in CS/IT</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <!-- College Name -->
+        <div class="form-group">
+          <label for="college">College / Institute Name</label>
+          <input type="text" id="college" name="college" placeholder="e.g., MIT Kundapura" />
+        </div>
+
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #e5e7eb;" />
+
+        <h2 class="section-title">Gamer Profile</h2>
+
+        <!-- Gamer Tag -->
+        <div class="form-group">
+          <label for="gamertag">Gamer Tag (In-game Name) <span class="required">*</span></label>
+          <input
+            type="text"
+            id="gamertag"
+            name="gamertag"
+            placeholder="e.g., ShadowHunter_07"
+            required
+          />
+        </div>
+
+        <!-- Favorite Game -->
+        <div class="form-group">
+          <label for="favgame">Favourite Game <span class="required">*</span></label>
+          <input
+            type="text"
+            id="favgame"
+            name="favgame"
+            placeholder="e.g., Valorant, BGMI, CS2, Fortnite"
+            required
+          />
+        </div>
+
+        <!-- Platform -->
+        <div class="form-group">
+          <label for="platform">Primary Gaming Platform <span class="required">*</span></label>
+          <select id="platform" name="platform" required>
+            <option value="">-- Select Platform --</option>
+            <option value="PC">PC</option>
+            <option value="Mobile">Mobile</option>
+            <option value="Console (PlayStation / Xbox)">Console (PlayStation / Xbox)</option>
+            <option value="Cloud Gaming">Cloud Gaming</option>
+          </select>
+        </div>
+
+        <!-- Skill Level -->
+        <div class="form-group">
+          <label for="skill">Skill Level <span class="required">*</span></label>
+          <select id="skill" name="skill" required>
+            <option value="">-- Select Level --</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced / Semi-Pro">Advanced / Semi-Pro</option>
+            <option value="Esports / Pro">Esports / Pro</option>
+          </select>
+        </div>
+
+        <!-- Hours per week -->
+        <div class="form-group">
+          <label for="hours">Average Gaming Hours per Week</label>
+          <input
+            type="number"
+            id="hours"
+            name="hours"
+            min="0"
+            max="100"
+            placeholder="e.g., 10"
+          />
+        </div>
+
+        <!-- Game Role -->
+        <div class="form-group">
+          <label for="gamerole">Preferred Role in Team Games</label>
+          <select id="gamerole" name="gamerole">
+            <option value="">-- Select Role --</option>
+            <option value="IGL / Shot Caller">IGL / Shot Caller</option>
+            <option value="Entry Fragger / Frontline">Entry Fragger / Frontline</option>
+            <option value="Support / Healer">Support / Healer</option>
+            <option value="Sniper">Sniper</option>
+            <option value="Flex / Utility">Flex / Utility</option>
+          </select>
+        </div>
+
+        <!-- Esports interest -->
+        <div class="form-group checkbox-group">
+          <label>
+            <input type="checkbox" id="esports" name="esports" />
+            I am interested in participating in college Esports tournaments.
+          </label>
+        </div>
+
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #e5e7eb;" />
+
+        <!-- Address -->
+        <div class="form-group">
+          <label for="address">Address <span class="required">*</span></label>
+          <textarea
+            id="address"
+            name="address"
+            rows="3"
+            maxlength="250"
+            required
+          ></textarea>
+          <small id="charCount">0 / 250 characters</small>
+        </div>
+
+        <!-- Terms -->
+        <div class="form-group checkbox-group">
+          <label>
+            <input type="checkbox" id="agree" name="agree" />
+            I confirm that the above information is correct and I am a student gamer.
+          </label>
+        </div>
+
+        <!-- Buttons -->
+        <div class="btn-row">
+          <button type="submit" class="btn primary">Submit Gamer Application</button>
+          <button type="reset" class="btn secondary" id="resetBtn">Reset</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pro-footer">
+    <div class="footer-container">
+      <p class="footer-copy">
+        © 2025 Jashwanth. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
